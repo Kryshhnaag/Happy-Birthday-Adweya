@@ -1,0 +1,226 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Adweya ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"><style>
+:root{
+  --bg1:#0a0f1f;
+  --bg2:#020617;
+  --accent:#f5c07a;
+  --soft:#9aa4c7;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+.card{
+  width:100%;
+  max-width:720px;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:48px 36px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+h1{
+  font-size:2.6rem;
+  font-weight:700;
+  color:var(--accent);
+}
+
+h2{
+  font-size:1rem;
+  font-weight:400;
+  color:var(--soft);
+  margin-top:8px;
+}
+
+#typing{
+  margin-top:36px;
+  font-size:1.1rem;
+  line-height:1.9;
+  min-height:120px;
+}
+
+button{
+  margin-top:40px;
+  padding:14px 36px;
+  border-radius:999px;
+  border:none;
+  background:var(--accent);
+  color:#111;
+  font-weight:600;
+  font-size:0.95rem;
+}
+
+button:active{transform:scale(0.96)}
+
+.hidden{display:none}
+
+.poem{
+  font-size:1.05rem;
+  line-height:2;
+  margin-top:28px;
+}
+
+#clock{
+  position:fixed;
+  top:18px;
+  right:20px;
+  font-size:0.8rem;
+  color:var(--soft);
+}
+
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:10px;
+  height:10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* Easter egg overlay */
+#egg{
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,0.96);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px;
+  z-index:999;
+}
+
+#egg p{
+  max-width:560px;
+  font-size:1.1rem;
+  line-height:2;
+  color:#e5e7ff;
+}
+
+footer{
+  position:fixed;
+  bottom:14px;
+  width:100%;
+  text-align:center;
+  font-size:0.7rem;
+  color:var(--soft);
+}
+</style></head><body><div id="clock"></div><audio id="bgm" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2023/04/07/audio_f3c54a2b5a.mp3" type="audio/mpeg">
+</audio><section class="page" id="intro">
+  <div class="card">
+    <h1>3 January</h1>
+    <h2>The day brilliance arrived</h2>
+    <button onclick="begin()">Begin</button>
+  </div>
+</section><section class="page hidden" id="main">
+  <div class="card">
+    <h1>Adweya Sarangi</h1>
+    <h2>Happy Birthday ✨</h2>
+    <div id="typing"></div>
+    <button onclick="showPoem()">Continue</button>
+  </div>
+</section><section class="page hidden" id="poetry">
+  <div class="card">
+    <div class="poem">
+      Some minds chase answers,<br>
+      yours builds better questions.<br><br>Some see silence as empty,<br>
+  you hear it thinking.<br><br>
+
+  On this third morning of January,<br>
+  the universe quietly admits--<br>
+  you were never meant to be ordinary.
+</div>
+<button onclick="celebrate()">Celebrate 🎉</button>
+
+  </div>
+</section><footer>Tap the title 5 times for a quiet secret</footer><script>
+/* Clock */
+function clock(){
+  const o={timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'};
+  clockDiv.innerText='IST • '+new Date().toLocaleTimeString('en-IN',o);
+}
+const clockDiv=document.getElementById('clock');
+setInterval(clock,1000);clock();
+
+/* Typing */
+const text="To a mind that refuses shortcuts. To someone who thinks deeply, listens quietly, and walks with intention. As midnight arrives, this page waits -- because some birthdays deserve calm beginnings.";
+let i=0;
+function type(){if(i<text.length){typing.innerHTML+=text[i++];setTimeout(type,40)}}
+
+/* Flow */
+function begin(){
+  intro.classList.add('hidden');
+  main.classList.remove('hidden');
+  bgm.volume=0.4; bgm.play();
+  type();
+}
+
+function showPoem(){
+  main.classList.add('hidden');
+  poetry.classList.remove('hidden');
+}
+
+function celebrate(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=2+Math.random()*3+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* 🎂 Midnight auto-celebrate */
+setInterval(()=>{
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  if(d.getHours()==0 && d.getMinutes()==0 && d.getSeconds()==0) celebrate();
+},1000);
+
+/* 🥚 Mobile Easter Egg – tap title 5 times */
+let taps=0;
+document.querySelectorAll('h1')[0].addEventListener('click',()=>{
+  taps++;
+  if(taps===5) egg();
+});
+
+function egg(){
+  const e=document.createElement('div');
+  e.id='egg';
+  e.innerHTML=`<p>
+    If you found this,<br><br>
+    it means you notice patterns others miss.<br>
+    It means curiosity still leads you.<br><br>
+    Never trade that for noise.<br><br>
+    -- this page was built for that part of you.
+  </p>`;
+  e.onclick=()=>e.remove();
+  document.body.appendChild(e);
+}
+</script></body>
+</html>
